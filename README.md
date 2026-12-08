@@ -49,58 +49,52 @@ Industrial AI Copilot is a CPU-oriented industrial AI prototype that brings pred
 ## System Architecture
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 15
+    rankSpacing: 25
+    diagramPadding: 5
+  themeVariables:
+    fontSize: 12px
+---
 flowchart TD
-    subgraph ML["Local Machine Learning"]
-        A[Industrial sensor data] --> B[XGBoost]
-        B --> C[Constrained optimization]
-        J[Product images] --> K[HOG + SVM]
-        B --> P[MLflow tracking]
-        K --> P
-    end
-    subgraph DE["Databricks Cloud Pipeline"]
-        D[Bronze: raw] --> E[Silver: cleaned]
-        E --> F[Gold: features]
-        F --> G[Cloud XGBoost]
-        G --> H[MLflow / Unity Catalog]
-        H --> I[Batch inference]
-        F --> I
-        I --> SQL[SQL connector]
-    end
-    subgraph RAG["Document Intelligence"]
-        L[PDF documents] --> M[PyMuPDF parsing]
-        M --> N[FastEmbed + ChromaDB]
-        N --> O[Gemini RAG]
-    end
-    subgraph ART["Artifact Management - Local"]
-        Q[Model artifacts] --> R[S3 mock / Boto3 / Moto]
-        R --> V[SHA-256 verification]
-    end
-    A --> D
-    B --> Q
-    K --> Q
-    C --> S[Streamlit dashboard]
-    K --> S
-    P --> S
-    SQL --> S
-    O --> S
-    V --> S
+    A[Industrial Data] --> D["Predictive AI<br/>XGBoost · Optimization"]
+    B[Product Images] --> E["Vision AI<br/>HOG · SVM"]
+    C[PDF Documents] --> F["Knowledge Assistant<br/>Gemini · ChromaDB · RAG"]
 
-    classDef local fill:#1E40AF,stroke:#60A5FA,color:#FFFFFF;
-    classDef bronze fill:#80512E,stroke:#CD9965,color:#FFFFFF;
-    classDef silver fill:#475569,stroke:#BFC5CE,color:#FFFFFF;
-    classDef gold fill:#795C09,stroke:#E9C54B,color:#FFFFFF;
-    classDef cloud fill:#9A3412,stroke:#FB923C,color:#FFFFFF;
+    A --> G["Data Engineering<br/>Databricks · Delta Lake<br/>Bronze → Silver → Gold"]
+    G --> H["Cloud XGBoost<br/>Unity Catalog · Batch Inference"]
+
+    D --> I["MLflow Tracking"]
+    E --> I
+    D --> J["S3 Mock<br/>Boto3 · Moto · SHA-256"]
+    E --> J
+
+    D --> K[Streamlit Dashboard]
+    E --> K
+    F --> K
+    H -->|SQL Connector| K
+    I --> K
+    J --> K
+
+    K --> L[Docker Runtime]
+
+    classDef input fill:#475569,stroke:#94A3B8,color:#FFFFFF;
+    classDef ai fill:#1E40AF,stroke:#60A5FA,color:#FFFFFF;
     classDef rag fill:#5B21B6,stroke:#A78BFA,color:#FFFFFF;
+    classDef cloud fill:#9A3412,stroke:#FB923C,color:#FFFFFF;
+    classDef ops fill:#075985,stroke:#38BDF8,color:#FFFFFF;
     classDef storage fill:#166534,stroke:#4CAF80,color:#FFFFFF;
-    classDef dashboard fill:#9F1239,stroke:#FB7185,color:#FFFFFF;
-    class A,B,C,J,K,P local;
-    class D bronze;
-    class E silver;
-    class F gold;
-    class G,H,I,SQL cloud;
-    class L,M,N,O rag;
-    class Q,R,V storage;
-    class S dashboard;
+    classDef app fill:#9F1239,stroke:#FB7185,color:#FFFFFF;
+
+    class A,B,C,L input;
+    class D,E ai;
+    class F rag;
+    class G,H cloud;
+    class I ops;
+    class J storage;
+    class K app;
 ```
 
 The local application is packaged with Docker. Local and Databricks models are trained separately; the SQL connector retrieves cloud pipeline results rather than executing the local optimization model.
