@@ -1,134 +1,251 @@
-# Industrial AI Copilot
+<div align="center">
 
-**End-to-End Industrial AI, Data Engineering & MLOps Platform**
+# 🏭 Industrial AI Copilot
 
-A CPU-based industrial AI prototype integrating predictive maintenance, process optimization, visual inspection, document intelligence, and cloud data engineering.
+**End-to-End Industrial AI · Data Engineering · MLOps**
 
-## Key Features
+*Predict · Optimize · Inspect · Retrieve · Manage*
 
-| Module | Technology |
-|---|---|
-| Predictive Maintenance | XGBoost |
-| Process Optimization | Constrained Grid Search |
-| Vision AI | HOG + SVM |
-| Document Intelligence | PyMuPDF |
-| Knowledge Assistant | Gemini 3.5 Flash-Lite, RAG |
-| Vector Database | FastEmbed, ChromaDB |
-| Data Engineering | Databricks, PySpark, Delta Lake |
-| MLOps | MLflow, Unity Catalog |
-| Cloud Storage | AWS S3 Mock, Boto3, Moto |
-| Application | Streamlit, Docker |
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![CPU](https://img.shields.io/badge/Local%20ML-CPU-475569?style=for-the-badge)
+
+![Databricks](https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white)
+![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
+![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-3.5%20Flash--Lite-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
+![S3 Mock](https://img.shields.io/badge/S3-Local%20Mock-569A31?style=flat-square)
+
+[Overview](#overview) · [Architecture](#system-architecture) · [Results](#experimental-results) · [Quick Start](#quick-start)
+
+</div>
+
+---
+
+## Overview
+
+Industrial AI Copilot is a CPU-oriented industrial AI prototype that brings predictive maintenance, constrained process optimization, image-level defect classification, document-based question answering, and cloud data workflows into a unified Streamlit dashboard.
+
+<div align="center">
+
+| **98.70%** | **91.82%** | **10,000** | **6** |
+| :---: | :---: | :---: | :---: |
+| Failure prediction accuracy | Vision accuracy | Processed records | Dashboard modules |
+
+</div>
+
+## Core Capabilities
+
+| Module | Implementation | Key output |
+| :--- | :--- | :--- |
+| ⚙️ **Process Optimization** | XGBoost, constrained grid search | Predicted failure risk and feasible operating recommendations |
+| 🔍 **Vision AI** | HOG, LinearSVC | Normal / defective image classification |
+| 💬 **Knowledge Assistant** | Gemini, PyMuPDF, FastEmbed, ChromaDB | Document-grounded answers with source references |
+| 📊 **MLOps** | MLflow, SQLite, Unity Catalog | Experiment tracking, evaluation metrics and model registry |
+| 🗄️ **Data Engineering** | Databricks, PySpark, Delta Lake | Medallion pipeline, batch inference and SQL retrieval |
+| ☁️ **Cloud Storage** | Boto3, Moto (S3 mock) | Object versioning and SHA-256 integrity checks |
 
 ## System Architecture
 
 ```mermaid
 flowchart TD
-    A[Industrial Data] --> B[XGBoost]
-    B --> C[Process Optimization]
-
-    A --> D[Databricks / PySpark]
-    D --> E[Bronze / Silver / Gold]
-    E --> F[Cloud XGBoost]
-    F --> G[MLflow / Unity Catalog]
-    G --> H[Batch Inference]
-    H --> I[SQL Connector]
-
-    J[Product Images] --> K[HOG + SVM]
-
-    L[PDF Documents] --> M[Document Parsing]
-    M --> N[FastEmbed / ChromaDB]
-    N --> O[Gemini RAG]
-
-    B --> P[Local MLflow]
-    K --> P
-
-    C --> S[Streamlit]
-    I --> S
+    subgraph ML["Local Machine Learning"]
+        A[Industrial sensor data] --> B[XGBoost]
+        B --> C[Constrained optimization]
+        J[Product images] --> K[HOG + SVM]
+        B --> P[MLflow tracking]
+        K --> P
+    end
+    subgraph DE["Databricks Cloud Pipeline"]
+        D[Bronze: raw] --> E[Silver: cleaned]
+        E --> F[Gold: features]
+        F --> G[Cloud XGBoost]
+        G --> H[MLflow / Unity Catalog]
+        H --> I[Batch inference]
+        F --> I
+        I --> SQL[SQL connector]
+    end
+    subgraph RAG["Document Intelligence"]
+        L[PDF documents] --> M[PyMuPDF parsing]
+        M --> N[FastEmbed + ChromaDB]
+        N --> O[Gemini RAG]
+    end
+    subgraph ART["Artifact Management - Local"]
+        Q[Model artifacts] --> R[S3 mock / Boto3 / Moto]
+        R --> V[SHA-256 verification]
+    end
+    A --> D
+    B --> Q
+    K --> Q
+    C --> S[Streamlit dashboard]
     K --> S
-    O --> S
     P --> S
+    SQL --> S
+    O --> S
+    V --> S
 
-    Q[Local Model Artifacts] --> R[S3 Mock / Boto3]
-    R --> S
-
-    S --> T[Docker]
+    classDef local fill:#1E40AF,stroke:#60A5FA,color:#FFFFFF;
+    classDef bronze fill:#80512E,stroke:#CD9965,color:#FFFFFF;
+    classDef silver fill:#475569,stroke:#BFC5CE,color:#FFFFFF;
+    classDef gold fill:#795C09,stroke:#E9C54B,color:#FFFFFF;
+    classDef cloud fill:#9A3412,stroke:#FB923C,color:#FFFFFF;
+    classDef rag fill:#5B21B6,stroke:#A78BFA,color:#FFFFFF;
+    classDef storage fill:#166534,stroke:#4CAF80,color:#FFFFFF;
+    classDef dashboard fill:#9F1239,stroke:#FB7185,color:#FFFFFF;
+    class A,B,C,J,K,P local;
+    class D bronze;
+    class E silver;
+    class F gold;
+    class G,H,I,SQL cloud;
+    class L,M,N,O rag;
+    class Q,R,V storage;
+    class S dashboard;
 ```
+
+The local application is packaged with Docker. Local and Databricks models are trained separately; the SQL connector retrieves cloud pipeline results rather than executing the local optimization model.
 
 ## Experimental Results
 
-| Metric | Predictive Maintenance | Vision AI |
-|---|---:|---:|
-| Accuracy | 98.70% | 91.82% |
+### Model Performance
+
+| Metric | Predictive Maintenance (XGBoost) | Vision AI (HOG + SVM) |
+| :--- | ---: | ---: |
+| Accuracy | **98.70%** | **91.82%** |
 | Precision | 88.89% | 84.15% |
 | Recall | 70.59% | 88.46% |
 | F1-score | 78.69% | 86.25% |
-| AUROC | 97.65% | 96.01% |
+| AUROC | **97.65%** | **96.01%** |
+| Average Precision | 84.77% | — |
 
-Results were obtained from held-out test splits of the respective datasets.
+Both local models were evaluated on stratified 80/20 train/test splits (random seed 42). These are reported experimental results, not production performance guarantees. Average Precision is reported separately from AUROC.
 
 ### Process Optimization
 
-- Minimization of predicted machine failure risk
-- Constraint-based rotational speed and torque optimization
-- Mechanical power and operating range constraints
+An example run reduced the model's predicted failure risk under constraints on rotational speed, torque and mechanical power.
 
-### Data Engineering & MLOps
+| Current risk | Optimized risk | Relative reduction |
+| :---: | :---: | :---: |
+| 98.71% | 73.79% | **25.25%** |
 
-- Processing of 10,000 industrial data records
-- Bronze, Silver, and Gold Delta tables
-- Feature engineering and data validation
-- MLflow experiment tracking
-- Unity Catalog model registration
-- Batch inference and SQL integration
+The grid search restricts speed, torque and power changes to ±10% and uses training-data percentile bounds for speed and torque. The reduction is a model-based demonstration, not a measured reduction in real equipment failures.
+
+### Cloud Data Engineering
+
+| Stage | Delta table | Records |
+| :--- | :--- | ---: |
+| 🟤 Bronze | `ai4i_raw` | 10,000 |
+| ⚪ Silver | `ai4i_cleaned` | 10,000 |
+| 🟡 Gold | `ai4i_features` | 10,000 |
+| 🟢 Batch inference | `ai4i_predictions` | 10,000 |
+
+The cloud workflow includes feature engineering, MLflow tracking, model registration in Unity Catalog and batch prediction. The Streamlit SQL integration displays pipeline counts and the top 100 high-risk records. Inference on the full Gold table is not an independent test evaluation.
 
 ### Artifact Management
 
-- S3 API-based artifact management
-- Object versioning
-- Upload and download verification
-- SHA-256 integrity checks
-- Six artifacts successfully verified using Moto
+- Six model and result artifacts verified in a local S3 simulation.
+- Object versioning, upload/download and SHA-256 integrity verification.
+- No real AWS bucket or production AWS deployment is required for the mock test.
 
-## Getting Started
+## Repository Structure
 
-```bash
-pip install -r requirements-runtime.txt
+```text
+industrial-ai-copilot/
+├── app.py                       # Streamlit dashboard
+├── src/
+│   ├── __init__.py
+│   ├── train.py                  # XGBoost training and evaluation
+│   ├── optimization.py           # Constrained grid search
+│   ├── vision.py                 # HOG + SVM training and prediction
+│   ├── create_documents.py       # Demo PDF generation
+│   ├── rag.py                    # Parsing, indexing and RAG
+│   ├── databricks_client.py      # Cloud SQL integration
+│   └── aws_storage.py            # Local S3 mock verification
+├── Dockerfile
+├── requirements-runtime.txt
+├── .dockerignore
+├── .gitignore
+└── README.md
 ```
 
-Prepare the datasets, trained models, document collection, and vector database.
+## Quick Start
 
-Configure Gemini and Databricks credentials through environment variables.
+### 1. Install dependencies
+
+Python 3.11 is the container runtime used for this project. On a Linux environment with the required system libraries installed:
+
+```bash
+git clone https://github.com/yuri0329/industrial-ai-copilot.git
+cd industrial-ai-copilot
+python -m pip install -r requirements-runtime.txt
+mkdir -p data/process data/images models
+```
+
+### 2. Prepare data and train local models
+
+- Download the [AI4I 2020 dataset](https://doi.org/10.24432/C5HS5C) and place `ai4i2020.csv` in `data/process/`.
+- Download the [Magnetic Tile Defect dataset](https://github.com/abin24/Magnetic-tile-defect-datasets.) into `data/images/`, preserving the `MT_*/Imgs/` directory structure.
+
+```bash
+python src/train.py
+python src/optimization.py
+python src/vision.py
+python src/create_documents.py
+python src/rag.py build
+```
+
+The scripts generate local model artifacts, evaluation results, demonstration documents and a persistent vector index. The embedding model requires an initial download.
+
+### 3. Configure optional cloud services
+
+| Environment variable | Purpose |
+| :--- | :--- |
+| `GEMINI_API_KEY` | Gemini answer generation |
+| `DATABRICKS_SERVER_HOSTNAME` | Databricks workspace hostname |
+| `DATABRICKS_HTTP_PATH` | SQL warehouse HTTP path |
+| `DATABRICKS_TOKEN` | Databricks authentication token |
+| `DATABRICKS_TABLE_PREFIX` | Catalog and schema, e.g. `workspace.default` |
+
+Provide real credentials securely in the runtime environment. Never commit credentials. Without a Gemini key, the knowledge assistant supports retrieval-only mode after indexing. Databricks integration requires an accessible SQL warehouse and the four prepared Delta tables described above. The cloud training notebook is not included in this repository yet.
+
+### 4. Run the dashboard
 
 ```bash
 python -m streamlit run app.py
 ```
 
-### Docker
+Open `http://localhost:8501` for a local installation, or use port forwarding for a remote environment.
+
+<details>
+<summary><b>Docker runtime</b></summary>
 
 ```bash
 docker build -t industrial-ai-copilot:v1.1 .
 ```
 
-The Docker image provides the application runtime. Model artifacts and data must be prepared and mounted separately.
+The Dockerfile packages the CPU application runtime. Prepare and mount the generated data, models, vector database and MLflow storage separately, and pass cloud credentials at runtime when needed. The image does not contain the datasets or trained artifacts.
 
-## Datasets
+</details>
 
-- [AI4I 2020 Predictive Maintenance Dataset](https://doi.org/10.24432/C5HS5C)
-- [Magnetic Tile Defect Dataset](https://github.com/abin24/Magnetic-tile-defect-datasets.)
+## Limitations & Future Work
 
-## Limitations
+| Current scope | Future direction |
+| :--- | :--- |
+| Synthetic predictive maintenance dataset | Validation on real industrial sensor data |
+| Model-based optimization | Equipment-specific constraints and safety validation |
+| Image-level defect classification | Defect localization and segmentation |
+| Demonstration documents for RAG | Evaluation on real maintenance and quality documents |
+| Local S3 mock and cloud prototype | Production deployment and automated monitoring |
+| Separate AI modules | Industrial AI agent orchestration |
 
-- Predictive maintenance uses synthetic industrial data.
-- Process optimization is based on predicted risk rather than validated physical equipment outcomes.
-- Vision AI performs image-level classification, not defect localization.
-- RAG uses demonstration documents.
-- AWS S3 functionality is validated through local simulation using Moto.
-- Cloud integrations are subject to free-tier availability and usage limits.
+This repository is a research and portfolio prototype. Predicted risk scores and operating recommendations must not replace validated equipment limits, safety procedures or qualified human review. Cloud usage is subject to service availability and account limits.
 
-## Future Work
+---
 
-- Real-world industrial data integration
-- Defect localization and segmentation
-- Automated model monitoring and retraining
-- Production cloud deployment
-- Industrial AI agent orchestration
+<div align="center">
+
+**Industrial AI Copilot**
+
+*Applied AI · Industrial Intelligence · Data Engineering · MLOps*
+
+</div>
