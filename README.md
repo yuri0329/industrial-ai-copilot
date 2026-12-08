@@ -46,55 +46,62 @@ Industrial AI Copilot is a CPU-oriented industrial AI prototype that brings pred
 | 🗄️ **Data Engineering** | Databricks, PySpark, Delta Lake | Medallion pipeline, batch inference and SQL retrieval |
 | ☁️ **Cloud Storage** | Boto3, Moto (S3 mock) | Object versioning and SHA-256 integrity checks |
 
-## System Architecture
+## 🏗️ System Architecture
 
 ```mermaid
 ---
 config:
   flowchart:
     nodeSpacing: 15
-    rankSpacing: 25
+    rankSpacing: 20
     diagramPadding: 5
   themeVariables:
     fontSize: 12px
 ---
 flowchart TD
-    A[Industrial Data] --> D["Predictive AI<br/>XGBoost · Optimization"]
-    B[Product Images] --> E["Vision AI<br/>HOG · SVM"]
-    C[PDF Documents] --> F["Knowledge Assistant<br/>Gemini · ChromaDB · RAG"]
 
-    A --> G["Data Engineering<br/>Databricks · Delta Lake<br/>Bronze → Silver → Gold"]
-    G --> H["Cloud XGBoost<br/>Unity Catalog · Batch Inference"]
+    A["Data Sources<br/>Industrial Data · Images · Documents"]
 
-    D --> I["MLflow Tracking"]
-    E --> I
-    D --> J["S3 Mock<br/>Boto3 · Moto · SHA-256"]
-    E --> J
+    subgraph AI["AI Intelligence"]
+        direction LR
+        B["Predictive AI<br/>XGBoost<br/>Optimization"]
+        C["Vision AI<br/>HOG + SVM<br/>Classification"]
+        D["Generative AI<br/>Gemini + RAG<br/>ChromaDB"]
+    end
 
-    D --> K[Streamlit Dashboard]
-    E --> K
-    F --> K
-    H -->|SQL Connector| K
-    I --> K
-    J --> K
+    subgraph INFRA["Data & Model Infrastructure"]
+        direction LR
+        E["Data Engineering<br/>Databricks<br/>PySpark · Delta Lake"]
+        F["MLOps<br/>MLflow<br/>Unity Catalog"]
+        G["Artifact Storage<br/>S3 Mock<br/>Boto3 · Moto"]
+    end
 
-    K --> L[Docker Runtime]
+    H["Industrial AI Copilot · Streamlit"]
+    I["Docker Runtime"]
 
-    classDef input fill:#475569,stroke:#94A3B8,color:#FFFFFF;
+    A --> AI
+    A --> INFRA
+    AI --> H
+    INFRA --> H
+    H --- I
+
+    classDef source fill:#475569,stroke:#94A3B8,color:#FFFFFF;
     classDef ai fill:#1E40AF,stroke:#60A5FA,color:#FFFFFF;
     classDef rag fill:#5B21B6,stroke:#A78BFA,color:#FFFFFF;
-    classDef cloud fill:#9A3412,stroke:#FB923C,color:#FFFFFF;
-    classDef ops fill:#075985,stroke:#38BDF8,color:#FFFFFF;
+    classDef data fill:#9A3412,stroke:#FB923C,color:#FFFFFF;
+    classDef mlops fill:#075985,stroke:#38BDF8,color:#FFFFFF;
     classDef storage fill:#166534,stroke:#4CAF80,color:#FFFFFF;
     classDef app fill:#9F1239,stroke:#FB7185,color:#FFFFFF;
+    classDef docker fill:#0369A1,stroke:#38BDF8,color:#FFFFFF;
 
-    class A,B,C,L input;
-    class D,E ai;
-    class F rag;
-    class G,H cloud;
-    class I ops;
-    class J storage;
-    class K app;
+    class A source;
+    class B,C ai;
+    class D rag;
+    class E data;
+    class F mlops;
+    class G storage;
+    class H app;
+    class I docker;
 ```
 
 The local application is packaged with Docker. Local and Databricks models are trained separately; the SQL connector retrieves cloud pipeline results rather than executing the local optimization model.
