@@ -22,6 +22,17 @@
 </div>
 
 ---
+## 🎬 Demo Video
+
+<div align="center">
+
+[![Watch Demo](https://img.shields.io/badge/YouTube-WATCH_DEMO-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/shorts/nCBlK2dyYlQ)
+
+Explore all six modules of Industrial AI Copilot in action.
+
+</div>
+
+---
 
 ## Overview
 
