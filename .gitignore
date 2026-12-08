@@ -1,0 +1,32 @@
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+.databrickscfg
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Data and models
+data/
+models/
+vector_db/
+
+# MLflow
+mlflow.db*
+mlruns/
+mlartifacts/
+
+# Experimental models
+src/defect_localization.py
+src/defect_localization_v2.py
+
+# Temporary and backup files
+*.bak
+*.tmp
+.misplaced_backup.*/
+.ipynb_checkpoints/

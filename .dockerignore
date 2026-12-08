@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!requirements-runtime.txt
+!app.py
+!src/
+!src/*.py
