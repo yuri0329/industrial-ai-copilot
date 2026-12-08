@@ -215,7 +215,7 @@ Provide real credentials securely in the runtime environment. Never commit crede
 python -m streamlit run app.py
 ```
 
-Open `http://localhost:8501` for a local installation, or use port forwarding for a remote environment.
+Open `http://localhost:8502` for a local installation, or use port forwarding for a remote environment.
 
 <details>
 <summary><b>Docker runtime</b></summary>
